@@ -1,0 +1,425 @@
+
+🔹 1. Базовые / Сброс стилей (reset / normalize)
+Нужны для единообразного поведения в разных браузерах.
+
+css
+12345
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+* — применяется ко всем элементам.
+margin: 0; padding: 0; — сбрасывает отступы по умолчанию (например, у <ul>, <h1>).
+box-sizing: border-box; — ширина и высота включают padding и border (удобно для расчётов).
+🔹 2. Текст и шрифты
+Свойство
+Описание
+Пример
+font-family
+Шрифт
+font-family: sans-serif;
+font-size
+Размер шрифта
+font-size: 100%; (лучше % или rem)
+font-weight
+Жирность
+font-weight: 400; (400=normal, 700=bold)
+line-height
+Межстрочный интервал
+line-height: 1.5;
+color
+Цвет текста
+color: #fff;
+text-align
+Выравнивание
+text-align: center;
+text-decoration
+Подчёркивание и пр.
+text-decoration: none; (часто для ссылок)
+text-transform
+Регистр букв
+text-transform: uppercase;
+🔹 3. Отступы и размеры
+Свойство
+Описание
+Пример
+width / height
+Размеры
+width: 80%; height: auto;
+min-width / max-width
+Ограничения ширины
+max-width: 600px; (но ты предпочитаешь % → max-width: 90%;)
+padding
+Внутренний отступ
+padding: 2%; (все стороны)
+margin
+Внешний отступ
+margin: 1% auto; (по центру по горизонтали)
+gap
+Промежуток между элементами в flex/grid
+gap: 1.5%;
+✅ Ты используешь % — это даёт гибкость: padding: 2% вместо padding: 16px.
+
+🔹 4. Позиционирование
+Свойство
+Значения
+Пример
+display
+block, inline, flex, grid, none
+display: flex;
+position
+static, relative, absolute, fixed, sticky
+position: relative;
+top/right/bottom/left
+Смещение от границ родителя (если position ≠ static)
+top: 5%; left: 5%;
+z-index
+Уровень наложения (работает при position ≠ static)
+z-index: 10;
+Пример центрирования без px:
+
+css
+12345
+.center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+🔹 5. Flexbox (для одномерных макетов)
+Родительский контейнер:
+
+css
+1234567
+.container {
+  display: flex;
+  flex-direction: row;      /* row / column */
+  justify-content: center;  /* по главной оси: start/end/center/space-between */
+  align-items: center;      /* по поперечной оси */
+  flex-wrap: wrap;          /* перенос при нехватке места */
+}
+Дочерние элементы:
+
+css
+12345
+.item {
+  flex: 1;           /* растягивается, занимая доступное пространство */
+  /* или */
+  flex: 0 0 30%;     /* не растягивается, не сжимается, фиксированная ширина 30% */
+}
+🔹 6. Grid (для двумерных макетов)
+css
+123456
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;   /* 1 часть и 2 части */
+  grid-template-rows: auto 100px;   /* автоматическая высота, затем 100px */
+  gap: 2%;
+}
+1fr = 1 доля свободного пространства
+repeat(3, 1fr) = три колонки по 1fr
+grid-column: span 2; — элемент занимает 2 колонки.
+🔹 7. Фон и оформление
+Свойство
+Пример
+Пояснение
+background-color
+background-color: #121212;
+Тёмный фон (подходит под твою тему)
+background
+background: rgba(0,0,0,0.7) blur(10px);
+Но: blur() — это backdrop-filter, см. ниже
+backdrop-filter
+backdrop-filter: blur(8px);
+Размытие фона за элементом (поддержка: проверь caniuse.com)
+border-radius
+border-radius: 1.5%;
+Скругление углов
+box-shadow
+box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+Тень (мягкая — без резких краёв)
+opacity
+opacity: 0.95;
+Прозрачность (не влияет на кликабельность)
+✅ Ты любишь тёмную тему + размытие → комбинация:
+
+css
+12345
+.card {
+  background: rgba(30, 30, 35, 0.8);
+  backdrop-filter: blur(6px);
+  border-radius: 2%;
+}
+🔹 8. Переходы и анимации
+Простые переходы (transition)
+css
+12345678
+.button {
+  background: #444;
+  transition: background 0.3s ease, transform 0.2s;
+}
+.button:hover {
+  background: #666;
+  transform: scale(1.03);
+}
+transition: свойство длительность функция;
+ease, linear, ease-in-out
+Ключевые кадры (@keyframes)
+css
+12345678
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+.icon {
+  animation: pulse 2s infinite;
+}
+infinite — повторять бесконечно
+animation: имя длительность повторение;
+🔹 9. Псевдоклассы и псевдоэлементы
+Имя
+Назначение
+Пример
+:hover
+При наведении
+.btn:hover { opacity: 0.9; }
+:focus
+При фокусе (клавиатура/клик)
+input:focus { outline: 2px solid #64b5f6; }
+::before / ::after
+Вставка контента до / после
+css
+1234567
+.icon::before {
+  content: ""; /* обязательно! */
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  background: url('search-icon.svg') no-repeat center;
+}
+✅ Ты вставляешь иконки вручную — ::before подойдёт для декоративных элементов (но не для интерактивных или важных).
+
+🔹 10. Переменные (CSS Custom Properties)
+Определяются в :root (глобально):
+
+css
+123456789101112
+:root {
+  --color-bg: #0f0f12;
+  --color-text: #e0e0e0;
+  --radius: 1.5%;
+  --gap: 2%;
+}
+.card {
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  padding: var(--gap);
+
+✅ Повышает поддерживаемость
+✅ Легко менять тему (например, светлую/тёмную)
+🔹 11. Важные нюансы
+!important — избегай (нарушают каскад). Используй более специфичные селекторы, если нужно.
+float, clear — устаревшие (используй flex/grid).
+visibility: hidden — элемент невидим, но занимает место.
+display: none — элемент полностью удалён из поток
+
+
+
+/* Исправляем синтаксическую ошибку: padding не может быть 'auto' */
+* {
+  margin: 0 auto;
+  padding: 0; /* Убираем 'auto' */
+}
+
+body {
+  width: 1473px;
+  /* Добавим background-color для контраста, если фото не загрузится */
+  background-color:  #e7e5e5;;
+}
+
+/* Основной стиль для секции hero */
+.sect-hero {
+  position: relative;
+  height: 600px; /* Фиксируем высоту, чтобы фон не "схлопнулся" */
+  background: url('../images/home-hero-bg-2.jpg') no-repeat center center ;
+  background-size: cover; /* Критически важно! Заполняет всю область */
+  overflow: hidden; /* Предотвращает вылет элементов за пределы */
+}
+
+/* Полупрозрачный черный слой поверх фона */
+.sect-hero .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.638); /* Полутемный фон */
+  z-index: 1;
+  pointer-events: none; /* Позволяет кликать по элементам под оверлеем */
+}
+
+/* Содержимое (логотип) должно быть поверх оверлея */
+.sect-hero .row.g-full {
+  position: relative;
+  z-index: 2;
+  /* Центрируем содержимое по вертикали */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+/* Стили для логотипа внутри .row.g-full */
+.sect-hero .row.g-full h1 img {
+  width: 500px;
+  height: 300px;
+  object-fit: contain;
+}
+
+/* Стили для логотипа в шапке (если нужно) */
+#logo {
+  position: fixed;
+  top: 10px;
+  left: 30px;
+  z-index: 1000;
+}
+
+#logo img {
+  width: 50px;
+  height: 50px;
+
+}
+
+/* Стили для секции .sect-intro (где находится ваш текст) */
+.sect-intro .title {
+  text-align: center;
+  color: #333; /* Темный текст на светлом фоне */
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  padding: 80px 0;
+}
+
+/* Главный заголовок LOREM IPSUM */
+.sect-intro h2 {
+  font-size: 52px;
+  font-weight: 300;
+}
+
+/* Блок с IN и TOWN */
+.sect-intro .div-lines {
+  display: flex;
+}
+
+.sect-intro .div-lines p {
+  font-size: 38px !important;
+  letter-spacing: 4px;
+  font-style: italic;
+}
+
+/* Основной текст */
+.sect-intro .centered p:last-child {
+  margin-top: 40px;
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 800px;
+  letter-spacing: 0.5px;
+  color: #666;
+}
+
+.sect-intro .div-lines::before,
+.sect-intro .div-lines::after {
+    content: '';
+    width: 300px;
+    height: 2px;
+    background: rgba(122, 116, 116, 0.134);
+}
+
+.sect-intro .div-lines::before {
+  margin-left: 400px;
+  margin-top: 75px;
+}
+
+.sect-intro .div-lines::after {
+  margin-right: 400px;
+  margin-top: 75px;
+}
+
+
+.g-full h3 {
+  margin-top: 85px;
+  text-align: center;
+  font-size: 52px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #333;
+  margin-bottom: 80px;
+}
+
+.sect-collection .g-4 {
+  width: 491px;
+  height: 400px;
+  object-fit: cover;
+  float: left; /* выстраивает в ряд без пробелов (в отличие от inline-block) */
+}
+
+/* После каждых 3 блоков — перенос строки */
+.sect-collection .g-4:nth-child(3n) {
+  clear: right;
+}
+
+/* Очищаем поток после сетки */
+.sect-collection > div::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Футер — растягиваем на всю ширину */
+.footer-main {
+  padding: 20px 40px;
+  font-family: sans-serif;
+  font-size: 14px;
+  margin-top: 50px;
+}
+
+/* Левая часть — логотип + ссылки */
+.footer-main .g-8.cols {
+  display: flex;
+  align-items: center; /* ← Выравнивает логотип и ссылки по центру */
+  width: 560px;
+  margin-left: 10px;
+
+}
+
+/* Логотип */
+.footer-main .logo {
+  width: 50px;
+  height: 50px;
+
+}
+
+/* Список ссылок */
+.footer-main nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.footer-main nav ul li a {
+  text-decoration: none;
+  color: #333;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Правая часть — текст */
+.footer-main .g-4.cols {
+  text-align: right;
+  line-height: 1.5;
+}
+
+.footer-main .g-4.cols p {
+  margin: 0;
+  margin-top: -60px;
+  font-size: 14px;
+}
